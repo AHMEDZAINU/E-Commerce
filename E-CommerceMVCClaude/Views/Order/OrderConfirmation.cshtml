@@ -1,0 +1,50 @@
+﻿@model OrderVM
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h1 class="text-success"> Your request has been confirmed</h1>
+        <p class="text-muted">number: <strong>@Model.Id</strong></p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>@item.Total.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-success fw-bold">
+                    <td colspan="3" class="text-end">Total:</td>
+                    <td>@Model.TotalPrice.ToString("C")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="alert alert-info mt-3">
+        <strong>Order status:</strong> @Model.Status
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-action="MyOrders" class="btn btn-primary">Requests</a>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary">
+            Continue shopping
+        </a>
+    </div>
+</div>
+
